@@ -1,0 +1,29 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: A sample CloudFormation template with YAML comments.
+
+Parameters:
+  InstanceName:
+    Type: String
+    Default: MyEC2Instance
+    Description: Name tag for the EC2 instance
+  S3BucketName:
+    Type: String
+    Default: karan-unique-s3-bucket-name-9090
+    Description: Globally unique name for the S3 bucket (must be unique across all AWS)
+
+# Resources section
+Resources:
+  MyEC2Instance: 
+    Type: AWS::EC2::Instance
+    Properties:
+# Linux AMI
+      ImageId: ami-01760eea5c574eb86
+      InstanceType: t3.micro
+      Tags:
+        - Key: Name
+          Value: !Ref InstanceName
+
+  S3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref S3BucketName
